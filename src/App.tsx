@@ -3,20 +3,21 @@ import {MotionConfig} from 'motion/react';
 import {AboutLeadership} from './components/AboutLeadership';
 import {ConsultationModal} from './components/ConsultationModal';
 import {ContactSection} from './components/ContactSection';
+import {CoreServices} from './components/CoreServices';
 import {Footer} from './components/Footer';
 import {Hero} from './components/Hero';
 import {Navbar} from './components/Navbar';
 import {ProcessSection} from './components/ProcessSection';
 import {ReviewsSection} from './components/ReviewsSection';
-import {ServicesExplorer} from './components/ServicesExplorer';
-import {SolutionsBento} from './components/SolutionsBento';
-import {DiscoveryTopic} from './data/paknetfix';
+import {ServiceDetailModal} from './components/ServiceDetailModal';
+import {DiscoveryTopic, MainServicePillar} from './data/paknetfix';
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedTopic, setSelectedTopic] = useState<DiscoveryTopic>(
-    'Website & Digital Solutions'
-  );
+  const [activeServiceDetail, setActiveServiceDetail] =
+    useState<MainServicePillar | null>(null);
+  const [selectedTopic, setSelectedTopic] =
+    useState<DiscoveryTopic>('Web Development');
   const [preselectedServiceNote, setPreselectedServiceNote] = useState<
     string | undefined
   >(undefined);
@@ -36,20 +37,17 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F8F7F4] text-[#111111]">
+      <div className="min-h-screen bg-[#F8F7F4] text-[#0A0A0A]">
         <Navbar onOpenModal={() => setModalOpen(true)} />
 
         <main>
-          <Hero onStartProblem={() => scrollToContact()} />
-
-          <SolutionsBento
-            onSelectTopic={(topic) => scrollToContact(topic)}
+          <Hero
+            onStartProblem={() => scrollToContact()}
+            onInspectService={(svc) => setActiveServiceDetail(svc)}
           />
 
-          <ServicesExplorer
-            onSelectService={(topic, serviceTitle) =>
-              scrollToContact(topic, serviceTitle)
-            }
+          <CoreServices
+            onSelectService={(svc) => setActiveServiceDetail(svc)}
           />
 
           <ProcessSection />
@@ -66,6 +64,12 @@ export default function App() {
         </main>
 
         <Footer />
+
+        <ServiceDetailModal
+          service={activeServiceDetail}
+          onClose={() => setActiveServiceDetail(null)}
+          onScopeService={(topic, note) => scrollToContact(topic, note)}
+        />
 
         <ConsultationModal
           isOpen={modalOpen}

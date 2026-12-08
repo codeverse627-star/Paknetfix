@@ -1,14 +1,15 @@
 import {ArrowUpRight, MessageSquare} from 'lucide-react';
 import {motion, useReducedMotion} from 'motion/react';
-import {CONTACT_INFO, PHILOSOPHY_PILLARS} from '../data/paknetfix';
+import {CONTACT_INFO, MainServicePillar} from '../data/paknetfix';
+import {Hero3DScene} from './Hero3DScene';
 import {MagneticButton} from './MagneticButton';
-import {SystemDiagram} from './SystemDiagram';
 
 interface HeroProps {
   onStartProblem: () => void;
+  onInspectService: (service: MainServicePillar) => void;
 }
 
-export function Hero({onStartProblem}: HeroProps) {
+export function Hero({onStartProblem, onInspectService}: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
 
   const maskedReveal = (delay: number) =>
@@ -22,28 +23,28 @@ export function Hero({onStartProblem}: HeroProps) {
 
   return (
     <section className="border-b border-[#D4D4D8] bg-[#F8F7F4]">
-      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
-        {/* Clean Unboxed Kicker Metadata */}
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8 pt-10 pb-14 sm:pt-14 sm:pb-18">
+        {/* Clean Unboxed Kicker */}
         <motion.div
-          initial={prefersReducedMotion ? false : {opacity: 0, y: 10}}
+          initial={prefersReducedMotion ? false : {opacity: 0, y: 8}}
           animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.4, ease: [0.16, 1, 0.3, 1]}}
+          transition={{duration: 0.35, ease: [0.16, 1, 0.3, 1]}}
           className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-semibold text-[#27272A]"
         >
           <span className="font-mono tabular-nums text-[#064E3B] font-bold">
-            5.0 ★ Verified Client Rating
+            5.0 ★ Verified Rating
           </span>
           <span aria-hidden="true" className="text-[#A1A1AA]">·</span>
-          <span>Digital Systems & Growth Partner</span>
+          <span>Web Development, SEO & AI Automation</span>
           <span aria-hidden="true" className="text-[#A1A1AA]">·</span>
-          <span>Karachi & Available Remote Worldwide</span>
+          <span>Remote Worldwide</span>
         </motion.div>
 
-        {/* Asymmetric Split Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
-          <div className="lg:col-span-6 flex flex-col justify-between">
+        {/* Split Hero: Executive Copy Left + Interactive 3D System Canvas Right */}
+        <div className="mt-7 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-between py-1">
             <div>
-              <h1 className="text-[clamp(2.5rem,4.6vw,4.25rem)] font-bold leading-[1.05] tracking-tight text-[#0A0A0A] text-balance">
+              <h1 className="text-[clamp(2.6rem,4.7vw,4.35rem)] font-bold leading-[1.04] tracking-tight text-[#0A0A0A] text-balance">
                 <span className="block overflow-hidden">
                   <motion.span className="block" {...maskedReveal(0.05)}>
                     Build Systems,
@@ -63,25 +64,17 @@ export function Hero({onStartProblem}: HeroProps) {
                 initial={prefersReducedMotion ? false : {opacity: 0, y: 12}}
                 animate={{opacity: 1, y: 0}}
                 transition={{duration: 0.45, delay: 0.25, ease: [0.16, 1, 0.3, 1]}}
-                className="mt-5 text-base sm:text-lg font-semibold text-[#0A0A0A] max-w-xl"
+                className="mt-6 text-base sm:text-lg leading-relaxed text-[#27272A] max-w-lg"
               >
-                Aligning Business Strategy, Digital Infrastructure & Growth Execution.
+                We connect your <span className="font-semibold text-[#0A0A0A]">website</span>,{' '}
+                <span className="font-semibold text-[#0A0A0A]">search visibility</span>, and{' '}
+                <span className="font-semibold text-[#0A0A0A]">AI workflows</span> into one system that attracts customers and eliminates manual follow-ups.
               </motion.p>
 
-              <motion.p
-                initial={prefersReducedMotion ? false : {opacity: 0, y: 12}}
-                animate={{opacity: 1, y: 0}}
-                transition={{duration: 0.45, delay: 0.32, ease: [0.16, 1, 0.3, 1]}}
-                className="mt-4 text-base leading-relaxed text-[#27272A] max-w-xl"
-              >
-                We help small and medium-sized businesses connect their websites, online visibility, and business workflows to attract relevant customers, capture enquiries, manage follow-ups, and reduce repetitive work.
-              </motion.p>
-
-              {/* Single Primary CTA + Secondary Direct WhatsApp Link */}
               <motion.div
                 initial={prefersReducedMotion ? false : {opacity: 0, y: 12}}
                 animate={{opacity: 1, y: 0}}
-                transition={{duration: 0.45, delay: 0.38, ease: [0.16, 1, 0.3, 1]}}
+                transition={{duration: 0.45, delay: 0.32, ease: [0.16, 1, 0.3, 1]}}
                 className="mt-8 flex flex-wrap items-center gap-4"
               >
                 <MagneticButton
@@ -101,63 +94,31 @@ export function Hero({onStartProblem}: HeroProps) {
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#27272A]/25 bg-white px-5 py-3.5 text-sm font-semibold text-[#0A0A0A] transition-colors duration-150 hover:border-[#064E3B] hover:text-[#064E3B] whitespace-nowrap"
                 >
                   <MessageSquare className="h-4 w-4 text-[#064E3B]" />
-                  <span>Chat on WhatsApp ({CONTACT_INFO.phoneDisplay})</span>
+                  <span>WhatsApp {CONTACT_INFO.phoneDisplay}</span>
                 </a>
               </motion.div>
             </div>
 
-            {/* Philosophy Quote Highlight Strip */}
+            {/* Minimal Philosophy Note */}
             <motion.div
-              initial={prefersReducedMotion ? false : {opacity: 0, y: 14}}
+              initial={prefersReducedMotion ? false : {opacity: 0, y: 12}}
               animate={{opacity: 1, y: 0}}
-              transition={{duration: 0.45, delay: 0.44, ease: [0.16, 1, 0.3, 1]}}
-              className="mt-10 rounded-xl border border-[#D4D4D8] bg-white p-5 sm:p-6"
+              transition={{duration: 0.45, delay: 0.38, ease: [0.16, 1, 0.3, 1]}}
+              className="mt-10 rounded-xl border border-[#D4D4D8] bg-white p-5"
             >
               <p className="font-mono text-[11px] font-bold tracking-wider text-[#B45309] uppercase">
-                Problem First, Not Tools First
+                Problem First · Not Tools First
               </p>
-              <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#18181B] font-medium">
-                “We start with the business problem, not a predetermined service or technology. Our solutions are shaped around each business’s priorities, budget, and ability to maintain them.”
+              <p className="mt-1.5 text-sm leading-relaxed text-[#18181B] font-medium">
+                Every solution is tailored around your business priorities, budget, and your team’s ability to maintain it long-term.
               </p>
             </motion.div>
           </div>
 
+          {/* Right Column: Live Interactive Three.js 3D Architecture Canvas */}
           <div className="lg:col-span-6">
-            <SystemDiagram />
+            <Hero3DScene onInspectService={onInspectService} />
           </div>
-        </div>
-
-        {/* Full-Width 4-Column Core Pillars Strip with Staggered Entrance */}
-        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[#D4D4D8] bg-[#D4D4D8] sm:grid-cols-2 lg:grid-cols-4">
-          {PHILOSOPHY_PILLARS.map((pillar, idx) => (
-            <motion.div
-              key={pillar.index}
-              initial={prefersReducedMotion ? false : {opacity: 0, y: 16}}
-              whileInView={{opacity: 1, y: 0}}
-              viewport={{once: true, amount: 0.2}}
-              transition={{
-                duration: 0.4,
-                delay: idx * 0.08,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="bg-white p-6 transition-colors duration-150 hover:bg-[#F3F6F4]"
-            >
-              <div className="flex items-baseline justify-between">
-                <span className="font-mono text-xs font-bold tabular-nums text-[#B45309]">
-                  {pillar.index}
-                </span>
-                <span className="text-xs font-medium text-[#52525B]">
-                  Core Pillar
-                </span>
-              </div>
-              <h2 className="mt-3 text-base font-bold text-[#0A0A0A]">
-                {pillar.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#27272A]">
-                {pillar.detail}
-              </p>
-            </motion.div>
-          ))}
         </div>
       </div>
     </section>

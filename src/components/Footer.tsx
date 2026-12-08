@@ -42,13 +42,8 @@ export function Footer() {
               </p>
               <ul className="mt-4 space-y-2.5 text-sm font-medium text-[#E4E4E7]">
                 <li>
-                  <a href="#solutions" className="hover:text-[#F59E0B] transition-colors">
-                    Solutions
-                  </a>
-                </li>
-                <li>
                   <a href="#services" className="hover:text-[#F59E0B] transition-colors">
-                    Services
+                    Core Services
                   </a>
                 </li>
                 <li>
@@ -57,13 +52,18 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
+                  <a href="#about" className="hover:text-[#F59E0B] transition-colors">
+                    About
+                  </a>
+                </li>
+                <li>
                   <a href="#reviews" className="hover:text-[#F59E0B] transition-colors">
                     Client Reviews
                   </a>
                 </li>
                 <li>
-                  <a href="#about" className="hover:text-[#F59E0B] transition-colors">
-                    About
+                  <a href="#contact" className="hover:text-[#F59E0B] transition-colors">
+                    Contact
                   </a>
                 </li>
               </ul>

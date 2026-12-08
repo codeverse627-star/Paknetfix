@@ -1,35 +1,38 @@
-export type ServiceCategory =
-  | 'All Capabilities'
-  | 'Web & Software'
-  | 'SEO & Growth'
-  | 'AI & Automation'
+export type DiscoveryTopic =
+  | 'Web Development'
+  | 'SEO & Visibility'
+  | 'AI Automation'
+  | 'Custom Software / SaaS'
   | 'Consulting';
 
-export interface CoreSolution {
+export interface SubCapability {
   index: string;
   title: string;
   summary: string;
-  outcome: string;
   deliverables: string[];
-  image: string;
-  imageAlt: string;
-  focusArea: string;
 }
 
-export interface ServiceItem {
-  id: string;
+export interface MainServicePillar {
+  id: 'web-development' | 'seo' | 'ai-automation';
   index: string;
+  shortTitle: string;
   title: string;
-  category: Exclude<ServiceCategory, 'All Capabilities'>;
-  description: string;
-  deliverables: string[];
+  tagline: string;
+  summary: string;
+  outcome: string;
+  highlights: string[];
+  image: string;
+  imageAlt: string;
+  secondaryImage: string;
+  secondaryAlt: string;
+  topic: DiscoveryTopic;
+  subCapabilities: SubCapability[];
 }
 
 export interface ProcessStep {
   step: string;
   title: string;
   description: string;
-  governanceNote: string;
 }
 
 export interface ClientReview {
@@ -39,17 +42,8 @@ export interface ClientReview {
   rating: number;
   date: string;
   service: string;
-  quote: string;
   highlight: string;
-}
-
-export interface FrameworkVisual {
-  id: string;
-  index: string;
-  label: string;
-  headline: string;
-  caption: string;
-  image: string;
+  quote: string;
 }
 
 export const BRAND_ASSETS = {
@@ -67,254 +61,165 @@ export const CONTACT_INFO = {
   brandName: 'PaKNetFiX',
   tagline: 'Build Systems, Not Spikes.',
   founder: 'Munawar Naimat',
-  location: 'Karachi, Sindh, Pakistan',
-  availability: 'Serving clients remotely worldwide',
+  location: 'Karachi, Sindh · Remote Worldwide',
   founded: '2024',
-  teamSize: '2–10 Core Specialists · 9 Associated Members',
-  pricing: 'Tailored to Scope (Contact for Pricing)',
+  teamSize: '2–10 Core Specialists',
+  pricing: 'Tailored to Scope',
   phoneDisplay: '+92 333 3677021',
   whatsappUrl: 'https://wa.me/923333677021',
   linkedinUrl: 'https://www.linkedin.com/company/paknetfix',
 };
 
-export const PHILOSOPHY_PILLARS = [
+export const MAIN_SERVICES: MainServicePillar[] = [
   {
+    id: 'web-development',
     index: '01',
-    title: 'Clarity',
-    detail: 'Structured scope, plain language, and measurable commercial priorities before writing a line of code.',
-  },
-  {
-    index: '02',
-    title: 'Connected Execution',
-    detail: 'Websites, search visibility, CRM pipelines, and automations engineered as one continuous customer journey.',
-  },
-  {
-    index: '03',
-    title: 'Sustainable Growth',
-    detail: 'Durable digital foundations built for compounding enquiries rather than temporary traffic spikes.',
-  },
-  {
-    index: '04',
-    title: 'Specialist-Led Delivery',
-    detail: 'Direct governance by Munawar Naimat paired with vetted domain specialists for technical implementation.',
-  },
-];
-
-export const CORE_SOLUTIONS: CoreSolution[] = [
-  {
-    index: '01',
-    title: 'Websites & Digital Solutions',
+    shortTitle: 'Web Development',
+    title: 'Web Development & Digital Platforms',
+    tagline: 'Credible websites & custom software built to convert.',
     summary:
-      'Business websites, landing pages, and targeted website improvements that help customers immediately understand your services, build confidence, and get in touch.',
-    outcome: 'Turns passive search visitors into structured, qualified enquiries.',
-    deliverables: [
-      'Conversion-focused architecture',
-      'WordPress & custom web builds',
-      'Speed, clarity & trust structuring',
+      'High-clarity business websites, custom web apps, and SaaS platforms engineered for speed, trust, and measurable enquiries.',
+    outcome: 'Turns visitors into structured, qualified business enquiries.',
+    highlights: [
+      'Business Websites & WordPress',
+      'Custom Software & SaaS Builds',
+      'Conversion Rate Optimization (CRO)',
     ],
     image: BRAND_ASSETS.visibilityWeb,
-    imageAlt: 'PaKNetFiX framework showing how search visibility connects to a credible website and customer enquiry',
-    focusArea: 'Website & Digital Solutions',
-  },
-  {
-    index: '02',
-    title: 'Online Visibility & Customer Acquisition',
-    summary:
-      'Search engine optimization, local search visibility, content strategy, and demand generation that help relevant customers discover and choose your business consistently.',
-    outcome: 'Replaces erratic campaign bursts with steady, high-intent discovery.',
-    deliverables: [
-      'Technical & local SEO systems',
-      'Buyer-question content architecture',
-      'Search-to-conversion alignment',
+    imageAlt: 'PaKNetFiX Web Development — turning search visibility into qualified enquiries',
+    secondaryImage: BRAND_ASSETS.systemsHero,
+    secondaryAlt: 'From Services to Systems — connecting website, SEO, and automation',
+    topic: 'Web Development',
+    subCapabilities: [
+      {
+        index: '01.1',
+        title: 'Web & WordPress Development',
+        summary:
+          'Fast, responsive corporate websites and landing pages structured around buyer clarity and effortless content updates.',
+        deliverables: ['Responsive UI', 'WordPress architecture', 'Enquiry capture'],
+      },
+      {
+        index: '01.2',
+        title: 'Custom Software & SaaS Development',
+        summary:
+          'Tailored client portals, multi-tenant SaaS products, and API integrations designed around your exact operations.',
+        deliverables: ['Web applications', 'Multi-tenant SaaS', 'API integrations'],
+      },
+      {
+        index: '01.3',
+        title: 'Website Maintenance & CRO',
+        summary:
+          'Ongoing technical reliability, speed tuning, and conversion audits to extract more leads from existing traffic.',
+        deliverables: ['Conversion audits', 'Security & uptime', 'Landing optimization'],
+      },
+      {
+        index: '01.4',
+        title: 'IT & Digital Architecture Consulting',
+        summary:
+          'Executive technical scoping to eliminate fragmented tools and define a maintainable build roadmap before spending.',
+        deliverables: ['Systems audit', 'Tech stack roadmap', 'Delivery oversight'],
+      },
     ],
-    image: BRAND_ASSETS.contentQuestions,
-    imageAlt: 'PaKNetFiX framework illustrating content answering buyer questions to build trust and demand',
-    focusArea: 'SEO & Customer Acquisition',
-  },
-  {
-    index: '03',
-    title: 'Business Automation & Connected Systems',
-    summary:
-      'Custom software, CRM and lead-management workflows, system integrations, and AI-assisted automation for enquiry capture, follow-ups, and repetitive administrative tasks.',
-    outcome: 'Eliminates dropped leads and manual operational bottlenecks.',
-    deliverables: [
-      'CRM & lead pipeline automation',
-      'AI workflow & calling agents',
-      'Custom SaaS & operational tools',
-    ],
-    image: BRAND_ASSETS.leadsFollowup,
-    imageAlt: 'PaKNetFiX framework illustrating progression from visit to enquiry, follow-up, and customer',
-    focusArea: 'AI & Workflow Automation',
-  },
-];
-
-export const SYSTEM_FRAMEWORK_VISUALS: FrameworkVisual[] = [
-  {
-    id: 'services-to-systems',
-    index: '01',
-    label: 'Core Architecture',
-    headline: 'From Services to Systems',
-    caption: 'Connecting SEO, Website, and Automation into one unified revenue and operations engine.',
-    image: BRAND_ASSETS.systemsHero,
-  },
-  {
-    id: 'found-on-google',
-    index: '02',
-    label: 'Visibility & Conversion',
-    headline: 'Getting Found on Google Is Only Half the Job',
-    caption: 'Search visibility brings visitors; a clear, credible website helps turn them into enquiries.',
-    image: BRAND_ASSETS.visibilityWeb,
-  },
-  {
-    id: 'leads-followup',
-    index: '03',
-    label: 'Pipeline Continuity',
-    headline: 'Growth Doesn’t Stop at Leads',
-    caption: 'Visit, enquiry, structured follow-up, and closed customer—every stage connected without leaks.',
-    image: BRAND_ASSETS.leadsFollowup,
-  },
-  {
-    id: 'manual-tasks',
-    index: '04',
-    label: 'Operational Leverage',
-    headline: 'Manual Tasks Cost More Than Time',
-    caption: 'Automate repetitive coordination and administrative workflows so your team focuses on what grows.',
-    image: BRAND_ASSETS.manualAutomation,
-  },
-  {
-    id: 'customer-experience',
-    index: '05',
-    label: 'AI & Support Systems',
-    headline: 'Consistent Customer Experience Every Time',
-    caption: 'Structured response systems and AI assistance delivering clear answers regardless of who picks up.',
-    image: BRAND_ASSETS.customerExperience,
-  },
-  {
-    id: 'content-questions',
-    index: '06',
-    label: 'Demand Content',
-    headline: 'Answer the Questions Your Sales Team Keeps Hearing',
-    caption: 'Turn real customer objections and pricing questions into content that builds trust before the first call.',
-    image: BRAND_ASSETS.contentQuestions,
-  },
-];
-
-export const SERVICE_CATEGORIES: ServiceCategory[] = [
-  'All Capabilities',
-  'Web & Software',
-  'SEO & Growth',
-  'AI & Automation',
-  'Consulting',
-];
-
-export const SERVICES_LIST: ServiceItem[] = [
-  {
-    id: 'web-wordpress',
-    index: '01',
-    title: 'Web & WordPress Development',
-    category: 'Web & Software',
-    description:
-      'High-clarity business websites, landing pages, and clean WordPress architectures built for speed, credibility, and effortless team updates.',
-    deliverables: ['Responsive architecture', 'WordPress engineering', 'Enquiry capture flows'],
-  },
-  {
-    id: 'custom-software',
-    index: '02',
-    title: 'Custom Software Development',
-    category: 'Web & Software',
-    description:
-      'Tailored internal tools, client portals, and API integrations designed around your real operational workflows instead of forcing generic templates.',
-    deliverables: ['Web applications', 'API & system bridges', 'Role-based portals'],
-  },
-  {
-    id: 'saas-development',
-    index: '03',
-    title: 'SaaS Development',
-    category: 'Web & Software',
-    description:
-      'End-to-end product architecture for multi-tenant SaaS platforms—from MVP scoping and data modeling to clean user onboarding.',
-    deliverables: ['Product architecture', 'Multi-tenant systems', 'Billing & onboarding'],
-  },
-  {
-    id: 'maintenance-cro',
-    index: '04',
-    title: 'Website Maintenance & CRO',
-    category: 'Web & Software',
-    description:
-      'Ongoing security, technical health, and conversion rate optimization to turn existing website traffic into measurable enquiry volume.',
-    deliverables: ['Conversion audits', 'Landing page iteration', 'Reliability & updates'],
   },
   {
     id: 'seo',
-    index: '05',
+    index: '02',
+    shortTitle: 'SEO & Growth',
     title: 'Search Engine Optimization (SEO)',
-    category: 'SEO & Growth',
-    description:
-      'Disciplined technical SEO, local search optimization, and site-structure alignment designed for compounding, long-term organic visibility.',
-    deliverables: ['Technical & Local SEO', 'On-page systems', 'Search intent mapping'],
+    tagline: 'Compounding search visibility, not temporary spikes.',
+    summary:
+      'Technical SEO, local search architecture, and buyer-intent content systems that help ideal customers discover and choose you.',
+    outcome: 'Builds durable organic demand that lowers acquisition cost over time.',
+    highlights: [
+      'Technical & Local SEO Foundations',
+      'Buyer-Intent Content Strategy',
+      'Search-to-Conversion Alignment',
+    ],
+    image: BRAND_ASSETS.contentQuestions,
+    imageAlt: 'PaKNetFiX SEO — answering buyer questions to build trust before the first call',
+    secondaryImage: BRAND_ASSETS.visibilityWeb,
+    secondaryAlt: 'Google search visibility aligned with conversion website structure',
+    topic: 'SEO & Visibility',
+    subCapabilities: [
+      {
+        index: '02.1',
+        title: 'Technical & Local SEO',
+        summary:
+          'Clean site architecture, crawlability, schema structure, and local search optimization for commercial-intent queries.',
+        deliverables: ['Technical audits', 'Local search signals', 'Site hierarchy'],
+      },
+      {
+        index: '02.2',
+        title: 'Content Strategy & Content Marketing',
+        summary:
+          'Editorial systems that answer real sales objections and pricing questions—supporting both rankings and sales calls.',
+        deliverables: ['Pillar service pages', 'Buyer-question content', 'On-page frameworks'],
+      },
+      {
+        index: '02.3',
+        title: 'Digital Marketing & Demand Generation',
+        summary:
+          'Aligned acquisition campaigns connected directly to high-converting landing pages and measurable CRM attribution.',
+        deliverables: ['Demand capture', 'Funnel alignment', 'Performance tracking'],
+      },
+      {
+        index: '02.4',
+        title: 'Growth Strategy Consulting',
+        summary:
+          'Structured quarterly execution frameworks aligning marketing cadence with commercial revenue targets.',
+        deliverables: ['Channel prioritization', 'Execution cadence', 'KPI governance'],
+      },
+    ],
   },
   {
-    id: 'digital-marketing',
-    index: '06',
-    title: 'Digital Marketing & Demand Generation',
-    category: 'SEO & Growth',
-    description:
-      'Connected acquisition campaigns aligned directly with landing page messaging and CRM tracking so every lead source is accountable.',
-    deliverables: ['Acquisition strategy', 'Funnel alignment', 'Attribution clarity'],
-  },
-  {
-    id: 'content-strategy',
-    index: '07',
-    title: 'Content Strategy & Content Marketing',
-    category: 'SEO & Growth',
-    description:
-      'Authority-building editorial systems that answer buyer questions, address sales objections, and support both organic rankings and sales calls.',
-    deliverables: ['Editorial frameworks', 'Service & pillar pages', 'Buyer-education assets'],
-  },
-  {
-    id: 'process-automation',
-    index: '08',
-    title: 'Business Process & Workflow Automation',
-    category: 'AI & Automation',
-    description:
-      'Eliminating repetitive data entry, manual status chasing, and disconnected spreadsheets by linking your daily operational tools.',
-    deliverables: ['Cross-app workflows', 'Automated notifications', 'Reporting pipelines'],
-  },
-  {
-    id: 'crm-lead-management',
-    index: '09',
-    title: 'CRM Implementation & Lead Management',
-    category: 'AI & Automation',
-    description:
-      'Structured CRM pipelines ensuring every website form, WhatsApp message, and inbound call is logged, assigned, and followed up on time.',
-    deliverables: ['Pipeline architecture', 'Automated follow-ups', 'Lead routing rules'],
-  },
-  {
-    id: 'ai-workflow',
-    index: '10',
-    title: 'AI Workflow Automation',
-    category: 'AI & Automation',
-    description:
-      'Practical AI-assisted classification, intake summarization, and document/enquiry routing embedded safely into existing business operations.',
-    deliverables: ['Enquiry triage', 'Knowledge workflows', 'Human-in-the-loop QA'],
-  },
-  {
-    id: 'ai-calling-agents',
-    index: '11',
-    title: 'AI Calling Agents',
-    category: 'AI & Automation',
-    description:
-      'Consistent, responsive voice agents for initial enquiry qualification, appointment confirmation, and after-hours customer assistance.',
-    deliverables: ['Qualification scripts', 'Calendar & CRM sync', 'Consistent call handling'],
-  },
-  {
-    id: 'consulting',
-    index: '12',
-    title: 'Business, IT & Marketing Consulting',
-    category: 'Consulting',
-    description:
-      'Executive advisory to diagnose fragmented tools, align leadership visibility, and establish a realistic roadmap before committing build budgets.',
-    deliverables: ['Systems audits', 'Commercial roadmaps', 'Vendor & scope oversight'],
+    id: 'ai-automation',
+    index: '03',
+    shortTitle: 'AI Automation',
+    title: 'AI & Workflow Automation',
+    tagline: 'Eliminate manual bottlenecks & dropped leads.',
+    summary:
+      'CRM pipelines, automated follow-ups, AI workflow agents, and voice assistants that keep every enquiry and task moving seamlessly.',
+    outcome: 'Saves team hours daily while delivering instant, consistent customer responses.',
+    highlights: [
+      'CRM & Lead Pipeline Automation',
+      'AI Workflow & Triage Agents',
+      'AI Calling & Support Systems',
+    ],
+    image: BRAND_ASSETS.leadsFollowup,
+    imageAlt: 'PaKNetFiX Automation — visit to enquiry, structured follow-up, and closed customer',
+    secondaryImage: BRAND_ASSETS.manualAutomation,
+    secondaryAlt: 'Automating repetitive tasks so teams focus on growth',
+    topic: 'AI Automation',
+    subCapabilities: [
+      {
+        index: '03.1',
+        title: 'CRM Implementation & Lead Management',
+        summary:
+          'Structured pipelines ensuring every website form, WhatsApp message, and inbound call is logged and followed up on time.',
+        deliverables: ['Pipeline setup', 'Automated routing', 'Follow-up sequences'],
+      },
+      {
+        index: '03.2',
+        title: 'AI Workflow Automation',
+        summary:
+          'Practical AI-assisted lead qualification, intake summarization, and cross-app routing embedded safely into operations.',
+        deliverables: ['Enquiry triage', 'Document workflows', 'Human-in-loop QA'],
+      },
+      {
+        index: '03.3',
+        title: 'AI Calling Agents',
+        summary:
+          'Responsive voice agents for initial enquiry qualification, appointment booking, and consistent 24/7 customer support.',
+        deliverables: ['Qualification flows', 'Calendar & CRM sync', 'Consistent responses'],
+      },
+      {
+        index: '03.4',
+        title: 'Business Process & Workflow Automation',
+        summary:
+          'Connecting disconnected spreadsheets, billing, and notifications so your team stops chasing manual status updates.',
+        deliverables: ['Cross-tool sync', 'Automated reporting', 'Zero manual re-entry'],
+      },
+    ],
   },
 ];
 
@@ -323,29 +228,25 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: '01',
     title: 'Business Discovery & Problem Mapping',
     description:
-      'We identify real bottlenecks across visibility, lead capture, and daily operations before recommending any platform or technology.',
-    governanceNote: 'Led directly by Munawar Naimat',
+      'Pinpointing real bottlenecks in visibility, lead capture, and operations before proposing any technology.',
   },
   {
     step: '02',
-    title: 'Defined Scope & Clear Handover Plan',
+    title: 'Defined Scope & Handover Plan',
     description:
-      'Before technical work starts, we lock deliverables, ownership boundaries, timeline milestones, handover documentation, and ongoing support.',
-    governanceNote: 'Zero ambiguity on scope or budget',
+      'Locking deliverables, timelines, ownership, and support terms clearly before technical work begins.',
   },
   {
     step: '03',
-    title: 'Specialist Technical Execution',
+    title: 'Specialist-Led Execution',
     description:
-      'Vetted engineering, SEO, and automation specialists execute within the agreed architecture under continuous delivery governance and QA.',
-    governanceNote: 'Coordinated specialist network (2–10 core)',
+      'Vetted engineering, SEO, and automation specialists build under Munawar Naimat’s direct oversight.',
   },
   {
     step: '04',
     title: 'Sustainable Handover & Growth',
     description:
-      'We deliver practical, maintainable systems your team can operate confidently—designed for compounding ROI long after launch.',
-    governanceNote: 'Built for maintainability & clarity',
+      'Practical, maintainable systems your team can operate confidently for long-term ROI.',
   },
 ];
 
@@ -407,12 +308,10 @@ export const VERIFIED_REVIEWS: ClientReview[] = [
   },
 ];
 
-export const DISCOVERY_TOPICS = [
-  'Website & Digital Solutions',
-  'SEO & Customer Acquisition',
-  'AI & Workflow Automation',
+export const DISCOVERY_TOPICS: DiscoveryTopic[] = [
+  'Web Development',
+  'SEO & Visibility',
+  'AI Automation',
   'Custom Software / SaaS',
   'Consulting',
-] as const;
-
-export type DiscoveryTopic = (typeof DISCOVERY_TOPICS)[number];
+];

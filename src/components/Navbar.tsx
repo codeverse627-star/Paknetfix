@@ -9,11 +9,11 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  {label: 'Solutions', href: '#solutions'},
   {label: 'Services', href: '#services'},
   {label: 'How We Work', href: '#how-we-work'},
-  {label: 'Reviews', href: '#reviews'},
   {label: 'About', href: '#about'},
+  {label: 'Reviews', href: '#reviews'},
+  {label: 'Contact', href: '#contact'},
 ];
 
 export function Navbar({onOpenModal}: NavbarProps) {
@@ -28,7 +28,6 @@ export function Navbar({onOpenModal}: NavbarProps) {
   return (
     <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[#F8F7F4]/95 border-b border-[#D4D4D8]">
       <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-8 px-5 sm:px-8 h-16">
-        {/* Zone 1: Brand Lockup */}
         <a
           href="#"
           className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#064E3B]"
@@ -48,7 +47,6 @@ export function Navbar({onOpenModal}: NavbarProps) {
           </span>
         </a>
 
-        {/* Zone 2: Primary Navigation Links */}
         <nav
           aria-label="Primary navigation"
           className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#27272A]"
@@ -64,7 +62,6 @@ export function Navbar({onOpenModal}: NavbarProps) {
           ))}
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Menu Button */}
         <div className="flex items-center gap-3 shrink-0">
           <motion.button
             type="button"
@@ -88,14 +85,12 @@ export function Navbar({onOpenModal}: NavbarProps) {
         </div>
       </div>
 
-      {/* Scroll-linked Viewport Reading Bar */}
       <motion.div
         aria-hidden="true"
         style={{scaleX, transformOrigin: 'left'}}
         className="h-[2.5px] w-full bg-gradient-to-r from-[#064E3B] via-[#0F5132] to-[#D97706]"
       />
 
-      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
