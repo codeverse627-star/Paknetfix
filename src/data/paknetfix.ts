@@ -47,14 +47,14 @@ export interface ClientReview {
 }
 
 export const BRAND_ASSETS = {
-  logo: '/assets/aistudio/paknetfix_logo_nov_7101ab68.jpeg',
-  systemsHero: '/assets/aistudio/image_526bbb48.png',
-  visibilityWeb: '/assets/aistudio/image_09e33b02.png',
-  leadsFollowup: '/assets/aistudio/image_9cf4dfdc.png',
-  manualAutomation: '/assets/aistudio/image_9c340bf0.png',
-  customerExperience: '/assets/aistudio/image_49525361.png',
-  contentQuestions: '/assets/aistudio/image_9f45c16f.png',
-  leadershipVisibility: '/assets/aistudio/image_dbe41716.png',
+  logo: '/assets/paknetfix/paknetfix_logo_nov_7101ab68.jpeg',
+  systemsHero: '/assets/paknetfix/image_526bbb48.png',
+  visibilityWeb: '/assets/paknetfix/image_09e33b02.png',
+  leadsFollowup: '/assets/paknetfix/image_9cf4dfdc.png',
+  manualAutomation: '/assets/paknetfix/image_9c340bf0.png',
+  customerExperience: '/assets/paknetfix/image_49525361.png',
+  contentQuestions: '/assets/paknetfix/image_9f45c16f.png',
+  leadershipVisibility: '/assets/paknetfix/image_dbe41716.png',
 };
 
 export const CONTACT_INFO = {
